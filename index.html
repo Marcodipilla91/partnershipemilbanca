@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emilbanca | Progetto ESG per le PMI del Territorio — powered by Operia</title>
+    <meta name="description"
+        content="L'iniziativa di Emilbanca per supportare le PMI del territorio nella Transizione Energetica ed ESG, con accesso gratuito alla piattaforma Operia.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --green-dark: #1a5c35;
+            --green-mid: #1f7040;
+            --green-light: #2a8a4d;
+            --green-pale: #e8f5ee;
+            --navy: #0f172a;
+            --text: #2d3748;
+            --muted: #64748b;
+            --border: #d1d5db;
+            --bg-grey: #f7f8f9;
+            --white: #ffffff;
+            --gold: #c29a3e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .a1 {
+            animation: fadeUp .7s ease .1s both;
+        }
+
+        .a2 {
+            animation: fadeUp .7s ease .25s both;
+        }
+
+        .a3 {
+            animation: fadeUp .7s ease .4s both;
+        }
+
+        .a4 {
+            animation: fadeUp .7s ease .55s both;
+        }
+
+        /* TOP RIBBON */
+        .ribbon {
+            background: var(--green-dark);
+            color: rgba(255, 255, 255, .85);
+            text-align: center;
+            padding: .55rem 1rem;
+            font-size: .82rem;
+            font-weight: 500;
+            letter-spacing: .2px;
+        }
+
+        .ribbon strong {
+            color: #fff;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--white);
+            border-bottom: 2px solid var(--border);
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 88px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* Emilbanca logo — grande e protagonista */
+        .logo-emilbanca img {
+            height: 62px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .header-divider {
+            width: 1px;
+            height: 44px;
+            background: var(--border);
+        }
+
+        /* Operia — etichetta prodotto, non brand */
+        .operia-product-tag {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .operia-product-tag .powered {
+            font-size: .68rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .operia-product-tag .product-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            letter-spacing: -.3px;
+        }
+
+        .operia-product-tag .product-name sup {
+            font-size: .55rem;
+            font-weight: 700;
+            color: var(--muted);
+            vertical-align: super;
+        }
+
+        /* Header CTA */
+        .btn-login {
+            padding: .75rem 1.8rem;
+            background: var(--green-dark);
+            color: white;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: .9rem;
+            text-decoration: none;
+            transition: background .2s, transform .2s;
+            font-family: 'Outfit', sans-serif;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-login:hover {
+            background: var(--green-mid);
+            transform: translateY(-1px);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(160deg, #f0f7f2 0%, var(--white) 55%, #f3f6fb 100%);
+            padding: 6rem 5% 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -180px;
+            right: -180px;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(26, 92, 53, .07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .initiative-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-left: 4px solid var(--green-dark);
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+            font-weight: 800;
+            max-width: 900px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.15;
+            color: var(--navy);
+            letter-spacing: -.03em;
+        }
+
+        .hero h1 em {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--green-dark);
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: var(--muted);
+            max-width: 660px;
+            margin: 0 auto 2rem;
+            font-weight: 400;
+        }
+
+        /* valore gratuito */
+        .value-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--green-pale);
+            border: 1.5px solid rgba(26, 92, 53, .2);
+            padding: .6rem 1.8rem;
+            border-radius: 50px;
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 2.5rem;
+        }
+
+        .value-chip del {
+            color: var(--muted);
+            font-weight: 400;
+            font-size: .88rem;
+        }
+
+        /* solo accesso */
+        .hero-cta {
+            margin-top: .5rem;
+        }
+
+        .btn-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1.1rem 3rem;
+            background: var(--green-dark);
+            color: white;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: all .3s;
+            box-shadow: 0 6px 24px rgba(26, 92, 53, .28);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-main:hover {
+            background: var(--green-mid);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(26, 92, 53, .35);
+        }
+
+        .hero-note {
+            margin-top: 1.2rem;
+            font-size: .85rem;
+            color: var(--muted);
+        }
+
+        .hero-trust {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            margin-top: 3.5rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: .88rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .trust-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--green-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        /* SECTION UTILS */
+        .section-tag {
+            display: inline-block;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--green-dark);
+            font-size: .72rem;
+            letter-spacing: 3px;
+            margin-bottom: .8rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.7rem, 3vw, 2.6rem);
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: .8rem;
+            line-height: 1.2;
+            letter-spacing: -.025em;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .section-center {
+            text-align: center;
+        }
+
+        /* WHAT IS OPERIA */
+        .intro-section {
+            padding: 7rem 5%;
+            background: var(--white);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            max-width: 1150px;
+            margin: 4rem auto 0;
+            align-items: center;
+        }
+
+        .intro-text .section-tag,
+        .intro-text .section-title,
+        .intro-text .section-desc {
+            text-align: left;
+            margin-left: 0;
+        }
+
+        .intro-text .section-desc {
+            max-width: 100%;
+            margin-bottom: 1.8rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: .97rem;
+            color: var(--text);
+        }
+
+        .feat-dot {
+            min-width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green-dark);
+            margin-top: 9px;
+        }
+
+        .feature-list li strong {
+            color: var(--navy);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .intro-visual {
+            background: linear-gradient(145deg, var(--green-dark), var(--green-mid));
+            border-radius: 16px;
+            padding: 3rem 2.5rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-visual::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .06);
+        }
+
+        .stat-block {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, .12);
+        }
+
+        .stat-block:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .stat-num {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: #a7f3ce;
+            line-height: 1;
+            margin-bottom: .3rem;
+        }
+
+        .stat-label {
+            font-size: .9rem;
+            opacity: .78;
+            font-weight: 400;
+        }
+
+        /* PILLARS — 3 colonne */
+        .pillars-section {
+            padding: 7rem 5%;
+            background: var(--bg-grey);
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 3.5rem auto 0;
+        }
+
+        .pillar-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem 2.2rem;
+            transition: all .3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--green-dark), var(--green-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, .08);
+        }
+
+        .pillar-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .pillar-icon {
+            font-size: 2.4rem;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: .7rem;
+        }
+
+        .pillar-card p {
+            color: var(--muted);
+            font-size: .93rem;
+            line-height: 1.6;
+        }
+
+        .pillar-badge {
+            display: inline-block;
+            margin-top: 1rem;
+            background: var(--green-pale);
+            color: var(--green-dark);
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        /* PER LA BANCA */
+        .bank-section {
+            padding: 7rem 5%;
+            background: var(--white);
+        }
+
+        .bank-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            max-width: 1150px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .bank-text .section-tag,
+        .bank-text .section-title {
+            text-align: left;
+        }
+
+        .bank-text .section-desc {
+            text-align: left;
+            margin: 0 0 2rem;
+            max-width: 100%;
+        }
+
+        .check-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: .97rem;
+        }
+
+        .check-icon {
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
+            border-radius: 50%;
+            background: var(--green-dark);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .72rem;
+            font-weight: 900;
+            margin-top: 2px;
+        }
+
+        .check-list li strong {
+            color: var(--navy);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 1px;
+        }
+
+        .bank-metrics {
+            background: var(--green-dark);
+            border-radius: 16px;
+            padding: 3rem 2.5rem;
+            color: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .bank-metric {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, .07);
+            border-radius: 10px;
+        }
+
+        .metric-num {
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: #a7f3ce;
+            line-height: 1;
+            margin-bottom: .3rem;
+        }
+
+        .metric-label {
+            font-size: .82rem;
+            opacity: .75;
+            line-height: 1.4;
+        }
+
+        /* DARK PMI */
+        .pmi-section {
+            padding: 7rem 5%;
+            background: linear-gradient(160deg, #0f172a 0%, #1a293d 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pmi-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 80% 20%, rgba(26, 92, 53, .22) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .pmi-header {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 4rem;
+            position: relative;
+        }
+
+        .pmi-header .section-tag {
+            color: #a7f3ce;
+        }
+
+        .pmi-header .section-title {
+            color: white;
+        }
+
+        .pmi-header .section-desc {
+            color: rgba(255, 255, 255, .6);
+            margin: 0 auto;
+        }
+
+        .pmi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .pmi-card {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .09);
+            border-radius: 14px;
+            padding: 2.3rem;
+            transition: all .3s;
+        }
+
+        .pmi-card:hover {
+            background: rgba(255, 255, 255, .08);
+            border-color: rgba(26, 112, 64, .5);
+            transform: translateY(-4px);
+        }
+
+        .pmi-card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .pmi-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: .7rem;
+        }
+
+        .pmi-card p {
+            color: rgba(255, 255, 255, .6);
+            font-size: .93rem;
+            line-height: 1.6;
+        }
+
+        /* HOW */
+        .how-section {
+            padding: 7rem 5%;
+            background: var(--bg-grey);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1150px;
+            margin: 3.5rem auto 0;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 38px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--green-dark), var(--green-light));
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-num {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--green-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--green-dark);
+            margin: 0 auto 1.4rem;
+            box-shadow: 0 6px 20px rgba(26, 92, 53, .15);
+            transition: all .3s;
+        }
+
+        .step:hover .step-num {
+            background: var(--green-dark);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .step h4 {
+            font-size: .97rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: .5rem;
+        }
+
+        .step p {
+            font-size: .85rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* DASHBOARD */
+        .preview-section {
+            padding: 7rem 5%;
+            background: white;
+            text-align: center;
+        }
+
+        .preview-wrap {
+            max-width: 1080px;
+            margin: 3rem auto 0;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px -10px rgba(0, 0, 0, .13), 0 0 0 1px var(--border);
+            position: relative;
+        }
+
+        .preview-wrap img {
+            width: 100%;
+            display: block;
+        }
+
+        .preview-badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: rgba(26, 92, 53, .92);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: .78rem;
+            font-weight: 700;
+            backdrop-filter: blur(8px);
+        }
+
+        /* QUOTE */
+        .quote-section {
+            background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+            padding: 6rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '"';
+            position: absolute;
+            top: -3rem;
+            left: 4%;
+            font-size: 18rem;
+            font-family: 'Playfair Display', serif;
+            color: rgba(255, 255, 255, .05);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .quote-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .quote-text {
+            font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: white;
+            line-height: 1.55;
+            margin-bottom: 2.5rem;
+        }
+
+        .quote-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quote-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            border: 2px solid rgba(255, 255, 255, .35);
+        }
+
+        .quote-info .qname {
+            font-weight: 700;
+            font-size: .97rem;
+            color: white;
+            display: block;
+        }
+
+        .quote-info .qrole {
+            font-size: .83rem;
+            color: rgba(255, 255, 255, .65);
+            display: block;
+        }
+
+        /* CTA FINALE */
+        .cta-section {
+            padding: 7rem 5%;
+            background: var(--bg-grey);
+            text-align: center;
+        }
+
+        .cta-box {
+            max-width: 760px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 5rem 4rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .07);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--green-dark), var(--green-light));
+        }
+
+        .cta-price {
+            display: inline-block;
+            background: var(--green-pale);
+            border: 1.5px solid rgba(26, 92, 53, .2);
+            border-radius: 50px;
+            padding: .55rem 1.6rem;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--green-dark);
+            margin-bottom: 1.8rem;
+        }
+
+        .cta-price del {
+            color: var(--muted);
+            font-weight: 400;
+            font-size: .9rem;
+            margin-right: 6px;
+        }
+
+        .cta-box h2 {
+            font-size: 2.2rem;
+            color: var(--navy);
+            margin-bottom: .8rem;
+            font-weight: 800;
+            letter-spacing: -.02em;
+        }
+
+        .cta-box p {
+            color: var(--muted);
+            font-size: 1rem;
+            margin-bottom: 2.2rem;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-note {
+            margin-top: 1.2rem;
+            font-size: .85rem;
+            color: var(--muted);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--navy);
+            color: white;
+            padding: 4rem 5%;
+        }
+
+        .footer-inner {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .footer-brand .wordmark {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: white;
+            display: block;
+            margin-bottom: .7rem;
+        }
+
+        .footer-brand .wordmark span {
+            color: #a7f3ce;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, .45);
+            font-size: .88rem;
+            max-width: 260px;
+            line-height: 1.6;
+        }
+
+        .footer-col h4 {
+            font-size: .78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, .4);
+            margin-bottom: 1rem;
+        }
+
+        .footer-col a {
+            display: block;
+            color: rgba(255, 255, 255, .65);
+            text-decoration: none;
+            font-size: .88rem;
+            margin-bottom: .6rem;
+            transition: color .2s;
+        }
+
+        .footer-col a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1150px;
+            margin: 2.5rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: .78rem;
+            color: rgba(255, 255, 255, .35);
+            flex-wrap: wrap;
+            gap: .8rem;
+        }
+
+        /* MOBILE CTA */
+        .mob-cta {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 5%;
+            background: white;
+            border-top: 1px solid var(--border);
+            z-index: 200;
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, .07);
+        }
+
+        .mob-cta .btn-main {
+            width: 100%;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+
+            .intro-grid,
+            .bank-inner {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 4%;
+                height: 72px;
+            }
+
+            .logo-emilbanca img {
+                height: 48px;
+            }
+
+            .header-divider {
+                display: none;
+            }
+
+            .operia-product-tag {
+                display: none;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pmi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-box {
+                padding: 3rem 2rem;
+            }
+
+            .cta-box h2 {
+                font-size: 1.7rem;
+            }
+
+            .mob-cta {
+                display: block;
+            }
+
+            .btn-login {
+                display: none;
+            }
+
+            footer {
+                padding-bottom: 6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- RIBBON -->
+    <div class="ribbon">
+        Iniziativa Emilbanca per le PMI del Territorio — Accesso gratuito alla piattaforma Operia. <strong>Valore
+            2.500€/anno</strong>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-left">
+            <div class="logo-emilbanca">
+                <img src="Logo_Emilbanca.jpg" alt="Emil Banca Credito Cooperativo">
+            </div>
+            <div class="header-divider"></div>
+            <div class="operia-product-tag">
+                <span class="powered">Piattaforma ESG</span>
+                <span class="product-name">Operia<sup>®</sup></span>
+            </div>
+        </div>
+        <a href="https://beboost-dev.runelab.it/on-boarding/register" class="btn-login" target="_blank">Registrati alla
+            piattaforma →</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="initiative-pill a1">🌿 Iniziativa ESG Emilbanca — Territorio &amp; Sostenibilità</div>
+
+        <h1 class="a2">
+            La tua impresa guida la <em>Transizione ESG</em><br>con il supporto di Emilbanca.
+        </h1>
+
+        <p class="hero-sub a3">
+            Emilbanca mette a disposizione dei propri clienti la piattaforma <strong>Operia</strong> — gestionale ESG,
+            academy formativa e consulente digitale integrato — senza alcun investimento da parte dell'impresa.
+        </p>
+
+        <div class="value-chip a3">
+            <del>Valore 2.500€/anno</del> &nbsp;→&nbsp; <strong>Gratuito per i clienti Emilbanca</strong>
+        </div>
+
+        <div class="hero-cta a4">
+            <a href="https://beboost-dev.runelab.it/on-boarding/register" class="btn-main" target="_blank">
+                🚀 Registrati alla piattaforma Operia
+            </a>
+        </div>
+
+        <div class="hero-trust a4">
+            <div class="trust-item">
+                <div class="trust-icon">🔒</div>Accesso sicuro e riservato
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">📊</div>Gestionale ESG completo
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🧑‍💼</div>Consulente dedicato incluso
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🎓</div>Academy ESG dedicata
+            </div>
+        </div>
+    </section>
+
+    <!-- COSA È OPERIA -->
+    <section class="intro-section">
+        <div class="section-center">
+            <span class="section-tag">La piattaforma</span>
+            <h2 class="section-title">Operia: il gestionale ESG scelto da Emilbanca per le PMI.</h2>
+            <p class="section-desc">Non un foglio Excel, non un PDF. Un sistema operativo reale per misurare,
+                collaborare e rendicontare la sostenibilità aziendale — il tutto guidato da un consulente digitale
+                integrato.</p>
+        </div>
+
+        <div class="intro-grid">
+            <div class="intro-text">
+                <span class="section-tag">Perché Operia</span>
+                <h2 class="section-title">La migliore piattaforma per collaborare e raccogliere dati ESG.</h2>
+                <p class="section-desc" style="margin-bottom:1.8rem;">Operia è l'unico gestionale ESG italiano che
+                    unisce la gestione dei progetti, la raccolta collaborativa dei dati e un consulente dedicato in
+                    un'unica piattaforma integrata.</p>
+                <ul class="feature-list">
+                    <li>
+                        <div class="feat-dot"></div>
+                        <div><strong>Collaborazione in tempo reale</strong>Coinvolgi il tuo team nella raccolta dati
+                            ESG: responsabili, fornitori e consulenti lavorano sulla stessa piattaforma, eliminando
+                            email e file sparsi.</div>
+                    </li>
+                    <li>
+                        <div class="feat-dot"></div>
+                        <div><strong>Raccolta dati strutturata e guidata</strong>Moduli intelligenti per KPI ambientali,
+                            sociali e di governance. I dati vengono validati automaticamente e sono sempre pronti per la
+                            rendicontazione.</div>
+                    </li>
+                    <li>
+                        <div class="feat-dot"></div>
+                        <div><strong>Consulente ESG dedicato integrato</strong>Un esperto di sostenibilità sempre
+                            disponibile che
+                            risponde alle tue domande, suggerisce azioni prioritarie e ti guida passo dopo passo nel
+                            percorso di sostenibilità.</div>
+                    </li>
+                    <li>
+                        <div class="feat-dot"></div>
+                        <div><strong>Dashboard e report automatici</strong>Score ESG, report GRI-CSRD e analisi di
+                            impatto generati automaticamente — pronti per banche, clienti e audit.</div>
+                    </li>
+                </ul>
+            </div>
+            <div class="intro-visual">
+                <div class="stat-block">
+                    <div class="stat-num">+50</div>
+                    <div class="stat-label">PMI italiane già attive sulla piattaforma</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-num">2.500€</div>
+                    <div class="stat-label">Valore annuo del gestionale, gratuito per clienti Emilbanca</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-num">87%</div>
+                    <div class="stat-label">delle PMI non ha mai misurato i propri KPI ESG</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-num">AA-</div>
+                    <div class="stat-label">Rating Microfinanza 2026 di Emilbanca — doppia eccellenza</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3 PILASTRI -->
+    <section class="pillars-section">
+        <div class="section-center">
+            <span class="section-tag">Cosa ottieni</span>
+            <h2 class="section-title">Quattro strumenti in uno, zero investimento.</h2>
+            <p class="section-desc">Operia integra tutto ciò che serve per gestire l'ESG in modo professionale, senza
+                consulenze esterne costose.</p>
+        </div>
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <span class="pillar-icon">📊</span>
+                <h3>Gestionale ESG & Progetti</h3>
+                <p>Crea e monitora i tuoi progetti di sostenibilità. Ogni KPI ambientale, sociale e di governance è
+                    tracciato in un'unica dashboard aggiornata in tempo reale.</p>
+                <span class="pillar-badge">Incluso nel piano gratuito</span>
+            </div>
+            <div class="pillar-card">
+                <span class="pillar-icon">🧑‍💼</span>
+                <h3>Consulente ESG Dedicato Incluso</h3>
+                <p>Un esperto di sostenibilità integrato nella piattaforma ti guida, risponde alle domande normative
+                    (CSRD, tassonomia, DNF) e
+                    suggerisce le azioni prioritarie per il tuo settore.</p>
+                <span class="pillar-badge">Assistenza inclusa</span>
+            </div>
+            <div class="pillar-card">
+                <span class="pillar-icon">🎓</span>
+                <h3>Academy ESG Emilbanca</h3>
+                <p>Corsi formativi selezionati da Emilbanca: transizione energetica, finanza sostenibile, credito green,
+                    CSRD e tassonomia europea. Impara mentre agisci.</p>
+                <span class="pillar-badge">Contenuti curati per te</span>
+            </div>
+            <div class="pillar-card">
+                <span class="pillar-icon">📄</span>
+                <h3>Report Automatici</h3>
+                <p>Bilanci di sostenibilità, report GRI e CSRD generati automaticamente dai tuoi dati. Pronti per
+                    partner, banche e audit — sempre aggiornati.</p>
+                <span class="pillar-badge">Standard internazionali</span>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- PER LE PMI — DARK -->
+    <section class="pmi-section">
+        <div class="pmi-header">
+            <span class="section-tag">Per le PMI del territorio</span>
+            <h2 class="section-title">Basta consulenze costose.<br>La sostenibilità è un vantaggio, non un costo.</h2>
+            <p class="section-desc">Grazie all'iniziativa Emilbanca, le imprese del territorio ottengono strumenti
+                concreti, assistenza digitale e un percorso chiaro verso la transizione energetica ed ESG — senza
+                spendere nulla.</p>
+        </div>
+        <div class="pmi-grid">
+            <div class="pmi-card">
+                <span class="pmi-card-icon">💰</span>
+                <h3>Zero investimento iniziale</h3>
+                <p>Piattaforma professionale da 2.500€/anno completamente gratuita grazie all'accordo con Emilbanca.
+                    Nessun abbonamento, nessuna consulenza da mettere in budget.</p>
+            </div>
+            <div class="pmi-card">
+                <span class="pmi-card-icon">📐</span>
+                <h3>Misura gli sforzi ESG</h3>
+                <p>Per la prima volta, dati chiari su consumi energetici, emissioni CO₂, welfare e governance. Il
+                    sistema calcola automaticamente il tuo score ESG.</p>
+            </div>
+            <div class="pmi-card">
+                <span class="pmi-card-icon">🏦</span>
+                <h3>Rapporto bancario più solido</h3>
+                <p>Un rating ESG strutturato si traduce in condizioni di credito più favorevoli, accesso a mutui green e
+                    maggiore fiducia da parte di Emilbanca.</p>
+            </div>
+            <div class="pmi-card">
+                <span class="pmi-card-icon">🧑‍💼</span>
+                <h3>Un consulente ESG, sempre disponibile</h3>
+                <p>Non sei solo. Il consulente dedicato integrato nella piattaforma risponde alle tue domande ESG,
+                    suggerisce le
+                    priorità e ti guida passo dopo passo nel percorso di sostenibilità.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- COME FUNZIONA -->
+    <section class="how-section">
+        <div class="section-center">
+            <span class="section-tag">Come iniziare</span>
+            <h2 class="section-title">Sei operativo in 4 passi.</h2>
+            <p class="section-desc">Nessuna burocrazia, nessuna installazione. Registrati in 2 minuti e parti subito.
+            </p>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h4>Accedi con le tue credenziali</h4>
+                <p>Usa le credenziali fornite da Emilbanca per accedere direttamente alla piattaforma Operia.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h4>Configura il profilo ESG</h4>
+                <p>Completa il questionario di profilazione per ricevere un template ESG personalizzato sul tuo settore.
+                </p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h4>Avvia i tuoi progetti</h4>
+                <p>Crea i primi progetti di sostenibilità, inserisci i dati con il team e monitora i KPI in tempo reale.
+                </p>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <h4>Fornisci i dati alla banca o a chi li richiede</h4>
+                <p>Esporta e condividi i tuoi dati ESG con Emilbanca, partner, clienti o enti di certificazione in un
+                    semplice click.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD PREVIEW -->
+    <section class="preview-section">
+        <span class="section-tag">Interfaccia</span>
+        <h2 class="section-title" style="margin-bottom:.5rem;">Un'interfaccia professionale,<br>immediata e pensata per
+            chi fa impresa.</h2>
+        <p style="color:var(--muted);font-size:.97rem;">Nessuna curva di apprendimento. Inizia a misurare i tuoi KPI ESG
+            dal primo giorno.</p>
+        <div class="preview-wrap">
+            <img src="operia-dashboard.png" alt="Operia — Dashboard ESG per PMI">
+            <div class="preview-badge">Dashboard ESG in tempo reale</div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote-section">
+        <div class="quote-inner">
+            <p class="quote-text">
+                "Emilbanca crede che la sostenibilità non sia un obbligo burocratico, ma una leva di crescita per le PMI
+                del territorio. Con Operia, offriamo alle imprese clienti uno strumento concreto per misurare,
+                migliorare e comunicare il proprio impegno ESG — supportandole come partner strategici, non solo come
+                banca."
+            </p>
+            <div class="quote-meta">
+                <div class="quote-avatar">🌿</div>
+                <div class="quote-info">
+                    <span class="qname">Emilbanca × Operia</span>
+                    <span class="qrole">Iniziativa co-marketing per la Transizione Energetica ed ESG del territorio
+                        emiliano</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINALE -->
+    <section class="cta-section">
+        <div class="cta-box">
+            <div class="cta-price"><del>2.500€/anno</del> → Completamente Gratuito</div>
+            <h2>Pronto a iniziare?<br>Registrati ora gratuitamente.</h2>
+            <p>Attiva il tuo profilo Operia in 2 minuti e inizia subito a misurare e gestire il percorso ESG della tua
+                impresa.</p>
+            <a href="https://beboost-dev.runelab.it/on-boarding/register" class="btn-main"
+                style="display:inline-flex;margin:0 auto;" target="_blank">
+                🚀 Registrati alla piattaforma Operia
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="wordmark">EMILBANCA <span>× Operia</span></span>
+                <p>Iniziativa co-marketing per supportare le PMI del territorio emiliano nella Transizione Energetica e
+                    nella gestione ESG.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Piattaforma</h4>
+                <a href="https://beboost-dev.runelab.it/on-boarding/login" target="_blank">Accedi a Operia</a>
+                <a href="https://operia.app" target="_blank">Operia.app</a>
+            </div>
+            <div class="footer-col">
+                <h4>Emilbanca</h4>
+                <a href="https://www.emilbanca.it" target="_blank">Sito ufficiale</a>
+                <a href="https://sostenibilita.emilbanca.it" target="_blank">Sostenibilità</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legale</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Termini di Servizio</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Operia by Be-Boost srl SB — Tutti i diritti riservati</span>
+            <span>Powered by Operia · Iniziativa in co-marketing con Emilbanca Credito Cooperativo</span>
+        </div>
+    </footer>
+
+    <!-- MOBILE CTA -->
+    <div class="mob-cta">
+        <a href="https://beboost-dev.runelab.it/on-boarding/register" class="btn-main" target="_blank">🚀 Registrati
+            gratuitamente</a>
+    </div>
+
+    <script>
+        // Scroll animations
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)';
+                    obs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.pillar-card, .pmi-card, .step, .bank-metric, .stat-block').forEach((el, i) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(22px)';
+            el.style.transition = `opacity .6s ease ${i * 0.08}s, transform .6s ease ${i * 0.08}s`;
+            obs.observe(el);
+        });
+    </script>
+</body>
+
+</html>
